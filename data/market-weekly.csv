@@ -1,0 +1,8 @@
+week,field,jobs_found,remote_share,india_friendly_share,jobs_with_pay,median_pay_lpa,top_skills
+2026-W50,Data science,127,0.38,0.02,73,216.75,Machine learning; Python; A/B testing; LLMs; Statistics; SQL; Stakeholder management; Cross-functional
+2026-W50,Analytics,107,0.33,0.13,49,121.1,Cross-functional; Stakeholder management; SQL; Reporting; Dashboards; Python; Excel; Go-to-market
+2026-W50,Marketing,181,0.25,0.03,73,169.60000000000002,Campaign management; Cross-functional; Positioning and messaging; Product marketing; Reporting; Stakeholder management; Go-to-market; Lifecycle marketing
+2026-W50,Strategy,120,0.28,0.05,61,185.75,Cross-functional; Stakeholder management; Go-to-market; Reporting; Consulting; SQL; Project management; Excel
+2026-W50,Writing,13,0.38,0.15,5,95.65,Editing; Stakeholder management; Journalism; Content strategy; Content design; Copywriting; Cross-functional; Storytelling
+2026-W50,Full stack,471,0.33,0.06,269,166.65,System design; Java; Python; AWS; Cross-functional; Kubernetes; CI/CD; Lifecycle marketing
+2026-W50,Finance,120,0.21,0.09,60,140.7,Reporting; Accounting; Audit; Stakeholder management; Reconciliation; Tax; Excel; FP&A
