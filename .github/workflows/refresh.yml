@@ -29,7 +29,7 @@ jobs:
       - name: Decide whether to collect jobs
         id: need
         run: |
-          if [ "${{ github.event_name }}" != "push" ] || [ ! -f site/data/jobs.json ]; then
+          if [ "${{ github.event_name }}" != "push" ] || [ ! -f data/jobs.json ]; then
             echo "fetch=yes" >> "$GITHUB_OUTPUT"
           else
             echo "fetch=no" >> "$GITHUB_OUTPUT"
@@ -37,14 +37,14 @@ jobs:
 
       - name: Collect this week's jobs
         if: steps.need.outputs.fetch == 'yes'
-        run: node scripts/fetch-jobs.mjs
+        run: node fetch-jobs.mjs
 
       - name: Save them in the repository
         if: steps.need.outputs.fetch == 'yes'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data
+          git add data
           if git diff --staged --quiet; then
             echo "Nothing changed."
           else
@@ -57,7 +57,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: .
 
   deploy:
     needs: build
