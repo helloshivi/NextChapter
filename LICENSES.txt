@@ -1,8 +1,8 @@
-Third-party files in this folder, served from this site so no CV ever leaves the visitor's browser:
+Third-party files in this repository, served from this site so no CV ever leaves the visitor's browser:
 
 pdf.min.js, pdf.worker.min.js  - PDF.js 6.5.438 by Mozilla, Apache License 2.0 (https://github.com/mozilla/pdf.js)
 mammoth.browser.min.js         - Mammoth 1.13.1 by Michael Williamson, BSD 2-Clause License (https://github.com/mwilliamson/mammoth.js)
 
-Fonts in ../fonts:
+Fonts (the .woff2 files):
 Fraunces           - SIL Open Font License 1.1 (via Fontsource)
 Plus Jakarta Sans  - SIL Open Font License 1.1 (via Fontsource)

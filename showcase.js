@@ -157,8 +157,8 @@
     });
   }
   function pdfText(buf) {
-    return import(new URL('vendor/pdf.min.js', document.baseURI).href).then(function (pdfjs) {
-      pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.js', document.baseURI).href;
+    return import(new URL('pdf.min.js', document.baseURI).href).then(function (pdfjs) {
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.js', document.baseURI).href;
       return pdfjs.getDocument({ data: buf, isEvalSupported: false, disableFontFace: true }).promise;
     }).then(function (pdf) {
       var n = Math.min(pdf.numPages, 8), jobs = [];
@@ -171,7 +171,7 @@
     });
   }
   function docxText(buf) {
-    return loadScript('vendor/mammoth.browser.min.js').then(function () {
+    return loadScript('mammoth.browser.min.js').then(function () {
       return window.mammoth.extractRawText({ arrayBuffer: buf });
     }).then(function (r) { return { text: r.value || '', what: 'your Word file' }; });
   }

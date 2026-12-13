@@ -2,8 +2,8 @@
 /*
  * NextChapter showcase: weekly job refresh.
  * Runs on GitHub Actions every Monday. Reads public job boards (no keys, no sign-in), sorts jobs into 7 fields,
- * picks about 10 per field, and writes site/data/jobs.json plus two growing CSV files for dashboards.
- * Run locally with: node scripts/fetch-jobs.mjs
+ * picks about 10 per field, and writes data/jobs.json plus two growing CSV files for dashboards.
+ * Run locally with: node fetch-jobs.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,10 +12,12 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const NC = require(path.join(ROOT, 'site/assets/core.js'));
-const SOURCES = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/sources.json'), 'utf8'));
-const DATA = path.join(ROOT, 'site/data');
+// Works whether the files sit together in one folder or in scripts/ and site/ folders
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const firstFile = (...ps) => ps.find(p => fs.existsSync(p)) || ps[0];
+const NC = require(firstFile(path.join(HERE, 'core.js'), path.join(HERE, '../site/assets/core.js')));
+const SOURCES = JSON.parse(fs.readFileSync(firstFile(path.join(HERE, 'sources.json'), path.join(HERE, '../scripts/sources.json')), 'utf8'));
+const DATA = fs.existsSync(path.join(HERE, 'index.html')) ? path.join(HERE, 'data') : path.join(HERE, '../site/data');
 const PER_FIELD = 10;
 const MIN_TOTAL = 40;          // fewer than this: keep last week's jobs and flag the run
 const MAX_AGE_DAYS = 60;
@@ -407,7 +409,7 @@ async function main() {
   lines.push('', '| Source | Type | Status | Jobs read | Usable |', '|---|---|---|---:|---:|');
   results.forEach(r => lines.push('| ' + r.q.name + ' | ' + r.q.kind + ' | ' + (r.ok ? 'ok' : '**' + r.status + '**') + ' | ' + r.raw.length + ' | ' + r.kept + ' |'));
   const failing = results.filter(r => !r.ok).map(r => r.q.name);
-  if (failing.length) lines.push('', 'Not reachable this week: ' + failing.join(', ') + '. If one keeps failing, remove it from scripts/sources.json.');
+  if (failing.length) lines.push('', 'Not reachable this week: ' + failing.join(', ') + '. If one keeps failing, remove it from sources.json.');
   const summary = lines.join('\n');
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
@@ -464,7 +466,7 @@ async function main() {
     ['week', 'field', 'title', 'company', 'location', 'country', 'remote', 'level', 'years_asked', 'pay', 'pay_min_lpa', 'pay_max_lpa', 'skills', 'source', 'url'],
     picked.map(j => [week, j.field, j.title, j.company, j.location, j.country, j.remote ? 'yes' : 'no', NC.LEVEL_NAMES[j.level],
       j.yrsLo != null ? (j.yrsHi ? j.yrsLo + '-' + j.yrsHi : j.yrsLo + '+') : '', j.pay, j.payMin, j.payMax, j.skills.join('; '), j.source, j.url]), week);
-  console.log('\nWrote ' + picked.length + ' jobs to site/data/jobs.json');
+  console.log('\nWrote ' + picked.length + ' jobs to data/jobs.json');
 }
 
 main().catch(e => { console.error(e); process.exitCode = 1; });
