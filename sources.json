@@ -1,0 +1,27 @@
+{
+  "_note": "Public job boards the weekly refresh reads. Each line is board-name: company name. If a run summary shows a board as failing for a few weeks, delete its line here.",
+  "greenhouse": {
+    "stripe": "Stripe", "airbnb": "Airbnb", "databricks": "Databricks", "coinbase": "Coinbase", "robinhood": "Robinhood",
+    "dropbox": "Dropbox", "pinterest": "Pinterest", "reddit": "Reddit", "discord": "Discord", "gitlab": "GitLab",
+    "twilio": "Twilio", "cloudflare": "Cloudflare", "mongodb": "MongoDB", "elastic": "Elastic", "datadog": "Datadog",
+    "duolingo": "Duolingo", "affirm": "Affirm", "brex": "Brex", "grammarly": "Grammarly", "postman": "Postman",
+    "okta": "Okta", "figma": "Figma", "squarespace": "Squarespace", "instacart": "Instacart", "lyft": "Lyft",
+    "asana": "Asana", "intercom": "Intercom", "phonepe": "PhonePe", "browserstack": "BrowserStack", "thoughtspot": "ThoughtSpot",
+    "inmobi": "InMobi", "sharechat": "ShareChat", "druva": "Druva", "chargebee": "Chargebee"
+  },
+  "lever": {
+    "spotify": "Spotify", "palantir": "Palantir", "plaid": "Plaid", "cred": "CRED", "meesho": "Meesho",
+    "zeta": "Zeta", "mindtickle": "Mindtickle", "nium": "Nium"
+  },
+  "ashby": {
+    "notion": "Notion", "openai": "OpenAI", "ramp": "Ramp", "linear": "Linear", "deel": "Deel",
+    "zapier": "Zapier", "posthog": "PostHog", "supabase": "Supabase", "cohere": "Cohere", "replit": "Replit",
+    "atlan": "Atlan", "elevenlabs": "ElevenLabs"
+  },
+  "boards": {
+    "Remotive": "https://remotive.com/api/remote-jobs?limit=500",
+    "Jobicy": "https://jobicy.com/api/v2/remote-jobs?count=100",
+    "Himalayas": "https://himalayas.app/jobs/api?limit=100",
+    "Arbeitnow": "https://www.arbeitnow.com/api/job-board-api"
+  }
+}
