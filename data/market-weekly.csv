@@ -6,3 +6,10 @@ week,field,jobs_found,remote_share,india_friendly_share,jobs_with_pay,median_pay
 2026-W50,Writing,13,0.38,0.15,5,95.65,Editing; Stakeholder management; Journalism; Content strategy; Content design; Copywriting; Cross-functional; Storytelling
 2026-W50,Full stack,471,0.33,0.06,269,166.65,System design; Java; Python; AWS; Cross-functional; Kubernetes; CI/CD; Lifecycle marketing
 2026-W50,Finance,120,0.21,0.09,60,140.7,Reporting; Accounting; Audit; Stakeholder management; Reconciliation; Tax; Excel; FP&A
+2026-W51,Data science,130,0.35,0.03,69,214.1,Python; Machine learning; A/B testing; LLMs; Statistics; SQL; Stakeholder management; Cross-functional
+2026-W51,Analytics,110,0.31,0.13,43,125.15,Cross-functional; SQL; Reporting; Stakeholder management; Dashboards; Python; Excel; ETL
+2026-W51,Marketing,177,0.25,0.02,76,168.2,Campaign management; Positioning and messaging; Cross-functional; Product marketing; Stakeholder management; Reporting; Go-to-market; Lifecycle marketing
+2026-W51,Strategy,124,0.29,0.05,61,183.7,Cross-functional; Stakeholder management; Go-to-market; Reporting; Consulting; SQL; Excel; Project management
+2026-W51,Writing,11,0.36,0.18,5,95.65,Editing; Stakeholder management; Content strategy; Content design; Copywriting; Cross-functional; Storytelling; Journalism
+2026-W51,Full stack,486,0.33,0.06,275,165.8,System design; Java; AWS; Python; Kubernetes; Cross-functional; CI/CD; Lifecycle marketing
+2026-W51,Finance,109,0.23,0.06,62,131,Reporting; Accounting; Stakeholder management; Audit; Reconciliation; Excel; Tax; FP&A
